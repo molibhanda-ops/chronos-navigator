@@ -9,7 +9,11 @@ if (!url || !anonKey) {
 }
 
 export const supabase = createClient(url ?? 'https://placeholder.supabase.co', anonKey ?? 'placeholder', {
-  auth: { persistSession: true, autoRefreshToken: true }
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    storage: window.sessionStorage // 탭/앱 닫으면 세션 소멸 → 매번 비밀번호 입력. 새로고침(F5)은 로그인 유지
+  }
 });
 
 export const CATEGORIES = {
